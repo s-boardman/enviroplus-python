@@ -148,3 +148,8 @@ commands = [
 [[tool.uv.index]]
 url = "https://www.piwheels.org/simple"
 default = true
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+]

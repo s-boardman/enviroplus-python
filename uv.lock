@@ -46,6 +46,22 @@ wheels = [
 ]
 
 [[package]]
+name = "cfgv"
+version = "3.4.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/cfgv/cfgv-3.4.0-py2.py3-none-any.whl", hash = "sha256:a26cde6f2dbc2fb41e75d59fe67f9a9deb9c0257659fd357194e97f3e0891297" },
+]
+
+[[package]]
+name = "distlib"
+version = "0.4.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/distlib/distlib-0.4.0-py2.py3-none-any.whl", hash = "sha256:9306a9f4fd8333742f84234ce68f10b295a2ca58df9a06df8f62a76cad95a6d6" },
+]
+
+[[package]]
 name = "enviroplus"
 source = { editable = "." }
 dependencies = [
@@ -67,6 +83,11 @@ dependencies = [
     { name = "st7735" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "pre-commit" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "ads1015", specifier = ">=1.0.0" },
@@ -83,6 +104,17 @@ requires-dist = [
     { name = "pytz" },
     { name = "sounddevice" },
     { name = "st7735", specifier = ">=1.0.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pre-commit", specifier = ">=4.3.0" }]
+
+[[package]]
+name = "filelock"
+version = "3.19.1"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/filelock/filelock-3.19.1-py3-none-any.whl", hash = "sha256:c6a32d7b7d0e25d99e92dddf3d8364467d65a9eb01208deda4292b26ca7346b0" },
 ]
 
 [[package]]
@@ -137,6 +169,14 @@ wheels = [
 ]
 
 [[package]]
+name = "identify"
+version = "2.6.14"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/identify/identify-2.6.14-py2.py3-none-any.whl", hash = "sha256:049ae33656cdba419bfd4ccd42058dab90fb7c26c4f529e34d3c21d7e5835b88" },
+]
+
+[[package]]
 name = "ltr559"
 version = "1.0.0"
 source = { registry = "https://www.piwheels.org/simple" }
@@ -145,6 +185,14 @@ dependencies = [
 ]
 wheels = [
     { url = "https://www.piwheels.org/simple/ltr559/ltr559-1.0.0-py3-none-any.whl", hash = "sha256:0805f2d9ab43b2f622847ec71cb6fbca2b91b396aafb121d911172a366a56c3d" },
+]
+
+[[package]]
+name = "nodeenv"
+version = "1.9.1"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/nodeenv/nodeenv-1.9.1-py2.py3-none-any.whl", hash = "sha256:e3d5a1b67a0cdf73b094aca8a68a80befbde9ca317303f18bf8af61198edc37f" },
 ]
 
 [[package]]
@@ -211,6 +259,14 @@ wheels = [
 ]
 
 [[package]]
+name = "platformdirs"
+version = "4.4.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/platformdirs/platformdirs-4.4.0-py3-none-any.whl", hash = "sha256:abd01743f24e5287cd7a5db3752faf1a2d65353f38ec26d98e25a6db65958c85" },
+]
+
+[[package]]
 name = "pms5003"
 version = "1.0.1"
 source = { registry = "https://www.piwheels.org/simple" }
@@ -221,6 +277,21 @@ dependencies = [
 ]
 wheels = [
     { url = "https://www.piwheels.org/simple/pms5003/pms5003-1.0.1-py3-none-any.whl", hash = "sha256:38f51a40d1a09efb4bb7f6f01376dc870ed720253a664a1f4d1ae19581f6e3db" },
+]
+
+[[package]]
+name = "pre-commit"
+version = "4.3.0"
+source = { registry = "https://www.piwheels.org/simple" }
+dependencies = [
+    { name = "cfgv" },
+    { name = "identify" },
+    { name = "nodeenv" },
+    { name = "pyyaml" },
+    { name = "virtualenv" },
+]
+wheels = [
+    { url = "https://www.piwheels.org/simple/pre-commit/pre_commit-4.3.0-py2.py3-none-any.whl", hash = "sha256:12b5005e05af01759b1dbd7491b6e2400ab9800c25ddea1f7f8ee892c9bd5a41" },
 ]
 
 [[package]]
@@ -245,6 +316,19 @@ version = "2025.2"
 source = { registry = "https://www.piwheels.org/simple" }
 wheels = [
     { url = "https://www.piwheels.org/simple/pytz/pytz-2025.2-py3-none-any.whl", hash = "sha256:1e36035a3344defebdbea3c67ac072599349642911e39b51499444e0f87ee562" },
+]
+
+[[package]]
+name = "pyyaml"
+version = "6.0.2"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/pyyaml/PyYAML-6.0.2-cp311-cp311-linux_armv6l.whl", hash = "sha256:4a116b1e66edb7eea662c281c85f5669606bdccb6173b03d442a0dd33586c8cc" },
+    { url = "https://www.piwheels.org/simple/pyyaml/PyYAML-6.0.2-cp311-cp311-linux_armv7l.whl", hash = "sha256:4a116b1e66edb7eea662c281c85f5669606bdccb6173b03d442a0dd33586c8cc" },
+    { url = "https://www.piwheels.org/simple/pyyaml/PyYAML-6.0.2-cp39-cp39-linux_armv6l.whl", hash = "sha256:c17d542ee2e07d5085fd1a99af3c9bd7d313b0f26527f4fb2cdc5b553f3f5af2" },
+    { url = "https://www.piwheels.org/simple/pyyaml/PyYAML-6.0.2-cp39-cp39-linux_armv7l.whl", hash = "sha256:c17d542ee2e07d5085fd1a99af3c9bd7d313b0f26527f4fb2cdc5b553f3f5af2" },
+    { url = "https://www.piwheels.org/simple/pyyaml/pyyaml-6.0.2-cp313-cp313-linux_armv6l.whl", hash = "sha256:bb46ee84f353e4275d4053cea305eeb1bf01bbb4cf3a08dbca7eb1a2562419fd" },
+    { url = "https://www.piwheels.org/simple/pyyaml/pyyaml-6.0.2-cp313-cp313-linux_armv7l.whl", hash = "sha256:bb46ee84f353e4275d4053cea305eeb1bf01bbb4cf3a08dbca7eb1a2562419fd" },
 ]
 
 [[package]]
@@ -294,9 +378,31 @@ wheels = [
 ]
 
 [[package]]
+name = "typing-extensions"
+version = "4.15.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/typing-extensions/typing_extensions-4.15.0-py3-none-any.whl", hash = "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548" },
+]
+
+[[package]]
 name = "tzdata"
 version = "2025.2"
 source = { registry = "https://www.piwheels.org/simple" }
 wheels = [
     { url = "https://www.piwheels.org/simple/tzdata/tzdata-2025.2-py2.py3-none-any.whl", hash = "sha256:4e87b5840916dc14fd650d261981d8b944d6db8962b4d22478591ccdc3bd69bd" },
+]
+
+[[package]]
+name = "virtualenv"
+version = "20.34.0"
+source = { registry = "https://www.piwheels.org/simple" }
+dependencies = [
+    { name = "distlib" },
+    { name = "filelock" },
+    { name = "platformdirs" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+]
+wheels = [
+    { url = "https://www.piwheels.org/simple/virtualenv/virtualenv-20.34.0-py3-none-any.whl", hash = "sha256:0a73d39f35089d02d12bc12e81a1c8ca4142e96be2c61cbcc86b871dc8bd3156" },
 ]

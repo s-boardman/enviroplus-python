@@ -1,0 +1,30 @@
+default_language_version:
+  python: python3.11
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace # Trims trailing whitespace from files.
+      - id: end-of-file-fixer # Ensures files end with a single newline.
+      - id: check-yaml # Checks for valid YAML syntax.
+      - id: check-toml # Checks for valid TOML syntax
+      - id: check-json # Checks for valid JSON syntax.
+      - id: check-added-large-files # Prevents committing large files.
+      - id: mixed-line-ending # Enforces consistent line endings.
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.13.1
+    hooks:
+      # Run the linter.
+      - id: ruff-check
+        args: [ --fix ]
+      # Run the formatter.
+      - id: ruff-format
+
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 3.1.0
+    hooks:
+      - id: sqlfluff-fix # Lints and automatically fixes SQL files.
+        args: [--dialect, 'sqlite']
