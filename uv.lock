@@ -1,5 +1,5 @@
 version = 1
-revision = 1
+revision = 3
 requires-python = ">=3.9"
 resolution-markers = [
     "python_full_version >= '3.11'",
@@ -30,6 +30,14 @@ wheels = [
 ]
 
 [[package]]
+name = "certifi"
+version = "2025.8.3"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/certifi/certifi-2025.8.3-py3-none-any.whl", hash = "sha256:c7539e56013898721866606c678492a26f18c87993f875256d7b3173f4d013f8" },
+]
+
+[[package]]
 name = "cffi"
 version = "1.17.1"
 source = { registry = "https://www.piwheels.org/simple" }
@@ -51,6 +59,14 @@ version = "3.4.0"
 source = { registry = "https://www.piwheels.org/simple" }
 wheels = [
     { url = "https://www.piwheels.org/simple/cfgv/cfgv-3.4.0-py2.py3-none-any.whl", hash = "sha256:a26cde6f2dbc2fb41e75d59fe67f9a9deb9c0257659fd357194e97f3e0891297" },
+]
+
+[[package]]
+name = "charset-normalizer"
+version = "3.4.3"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/charset-normalizer/charset_normalizer-3.4.3-py3-none-any.whl", hash = "sha256:89e3250ea717e9475cf0f59a233369a175dbd1949bd78d2056f7937c19d05995" },
 ]
 
 [[package]]
@@ -79,6 +95,8 @@ dependencies = [
     { name = "pimoroni-bme280" },
     { name = "pms5003" },
     { name = "pytz" },
+    { name = "requests" },
+    { name = "rpi-gpio" },
     { name = "sounddevice" },
     { name = "st7735" },
 ]
@@ -100,8 +118,10 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.0.2" },
     { name = "paho-mqtt" },
     { name = "pimoroni-bme280", specifier = ">=1.0.0" },
-    { name = "pms5003", specifier = ">=1.0.1" },
+    { name = "pms5003", specifier = "==0.0.5" },
     { name = "pytz" },
+    { name = "requests", specifier = ">=2.32.5" },
+    { name = "rpi-gpio", specifier = ">=0.7.1" },
     { name = "sounddevice" },
     { name = "st7735", specifier = ">=1.0.0" },
 ]
@@ -174,6 +194,14 @@ version = "2.6.14"
 source = { registry = "https://www.piwheels.org/simple" }
 wheels = [
     { url = "https://www.piwheels.org/simple/identify/identify-2.6.14-py2.py3-none-any.whl", hash = "sha256:049ae33656cdba419bfd4ccd42058dab90fb7c26c4f529e34d3c21d7e5835b88" },
+]
+
+[[package]]
+name = "idna"
+version = "3.10"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/idna/idna-3.10-py3-none-any.whl", hash = "sha256:946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3" },
 ]
 
 [[package]]
@@ -268,15 +296,14 @@ wheels = [
 
 [[package]]
 name = "pms5003"
-version = "1.0.1"
+version = "0.0.5"
 source = { registry = "https://www.piwheels.org/simple" }
 dependencies = [
-    { name = "gpiod" },
-    { name = "gpiodevice" },
     { name = "pyserial" },
+    { name = "setuptools" },
 ]
 wheels = [
-    { url = "https://www.piwheels.org/simple/pms5003/pms5003-1.0.1-py3-none-any.whl", hash = "sha256:38f51a40d1a09efb4bb7f6f01376dc870ed720253a664a1f4d1ae19581f6e3db" },
+    { url = "https://archive1.piwheels.org/simple/pms5003/pms5003-0.0.5-py3-none-any.whl", hash = "sha256:71faeada77d9d514304b6fa7d830d3bc17d626c605871c7c0ae7fee47b7976f4" },
 ]
 
 [[package]]
@@ -329,6 +356,41 @@ wheels = [
     { url = "https://www.piwheels.org/simple/pyyaml/PyYAML-6.0.2-cp39-cp39-linux_armv7l.whl", hash = "sha256:c17d542ee2e07d5085fd1a99af3c9bd7d313b0f26527f4fb2cdc5b553f3f5af2" },
     { url = "https://www.piwheels.org/simple/pyyaml/pyyaml-6.0.2-cp313-cp313-linux_armv6l.whl", hash = "sha256:bb46ee84f353e4275d4053cea305eeb1bf01bbb4cf3a08dbca7eb1a2562419fd" },
     { url = "https://www.piwheels.org/simple/pyyaml/pyyaml-6.0.2-cp313-cp313-linux_armv7l.whl", hash = "sha256:bb46ee84f353e4275d4053cea305eeb1bf01bbb4cf3a08dbca7eb1a2562419fd" },
+]
+
+[[package]]
+name = "requests"
+version = "2.32.5"
+source = { registry = "https://www.piwheels.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "charset-normalizer" },
+    { name = "idna" },
+    { name = "urllib3" },
+]
+wheels = [
+    { url = "https://www.piwheels.org/simple/requests/requests-2.32.5-py3-none-any.whl", hash = "sha256:d1bc11064d1d734baeb61467e3ec2631fa3f77d7d4836c33aee0a6e63f2c0fda" },
+]
+
+[[package]]
+name = "rpi-gpio"
+version = "0.7.1"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/rpi-gpio/RPi.GPIO-0.7.1-cp311-cp311-linux_armv6l.whl", hash = "sha256:df02c92d1a55ff8cdfffea5012ea73a9b09fdcc4d14799d834b3840fcf4039ad" },
+    { url = "https://www.piwheels.org/simple/rpi-gpio/RPi.GPIO-0.7.1-cp311-cp311-linux_armv7l.whl", hash = "sha256:df02c92d1a55ff8cdfffea5012ea73a9b09fdcc4d14799d834b3840fcf4039ad" },
+    { url = "https://www.piwheels.org/simple/rpi-gpio/RPi.GPIO-0.7.1-cp39-cp39-linux_armv6l.whl", hash = "sha256:231f6142c25975a7e39b96faf4905f05f97dba6809e8c5f0d58f284b35b4b821" },
+    { url = "https://www.piwheels.org/simple/rpi-gpio/RPi.GPIO-0.7.1-cp39-cp39-linux_armv7l.whl", hash = "sha256:231f6142c25975a7e39b96faf4905f05f97dba6809e8c5f0d58f284b35b4b821" },
+    { url = "https://www.piwheels.org/simple/rpi-gpio/rpi_gpio-0.7.1-cp313-cp313-linux_armv6l.whl", hash = "sha256:fc1fc50ba7dd5ac5ec792f68012763a8548c4520047e1be0f3b8a077a7aa01f8" },
+    { url = "https://www.piwheels.org/simple/rpi-gpio/rpi_gpio-0.7.1-cp313-cp313-linux_armv7l.whl", hash = "sha256:fc1fc50ba7dd5ac5ec792f68012763a8548c4520047e1be0f3b8a077a7aa01f8" },
+]
+
+[[package]]
+name = "setuptools"
+version = "80.9.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/setuptools/setuptools-80.9.0-py3-none-any.whl", hash = "sha256:3d209672d008f035ec80af944dfa381396b57754a83983d30d0bab717e7407e4" },
 ]
 
 [[package]]
@@ -391,6 +453,14 @@ version = "2025.2"
 source = { registry = "https://www.piwheels.org/simple" }
 wheels = [
     { url = "https://www.piwheels.org/simple/tzdata/tzdata-2025.2-py2.py3-none-any.whl", hash = "sha256:4e87b5840916dc14fd650d261981d8b944d6db8962b4d22478591ccdc3bd69bd" },
+]
+
+[[package]]
+name = "urllib3"
+version = "2.5.0"
+source = { registry = "https://www.piwheels.org/simple" }
+wheels = [
+    { url = "https://www.piwheels.org/simple/urllib3/urllib3-2.5.0-py3-none-any.whl", hash = "sha256:1b2cba9e21317a909f95221578fc769fc0fb043ed28a114be1650e89be69994c" },
 ]
 
 [[package]]
