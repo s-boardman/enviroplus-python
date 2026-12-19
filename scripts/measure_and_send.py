@@ -14,43 +14,52 @@ try:
     from enviroplus import gas
 except ImportError:
     logging.error("The 'enviroplus-python' library is not installed. Please install it by running: pip3 install enviroplus-python")
-    exit()
+    exit(1)
 
 try:
     # The BME280 sensor for temperature, pressure, and humidity
     from bme280 import BME280
 except ImportError:
     logging.error("The 'bme280' library is not installed. Please install it by running: pip3 install enviroplus-python[bme280]")
-    exit()
+    exit(1)
 
 try:
     # The LTR559 sensor for light
     from ltr559 import LTR559
 except ImportError:
     logging.error("The 'ltr559' library is not installed. Please install it by running: pip3 install enviroplus-python[ltr559]")
-    exit()
+    exit(1)
 
 try:
     # The PMS5003 sensor for particulate matter
     from pms5003 import PMS5003, ReadTimeoutError, SerialTimeoutError
 except ImportError:
     logging.error("The 'pms5003' library is not installed. Please install it by running: pip3 install pms5003")
-    exit()
+    exit(1)
 
-# Initialize the sensors
-bme280 = BME280()
-ltr559 = LTR559()
-pms5003_sensor = PMS5003()
+# Sensors are initialised in main() so that failures are reported cleanly
+# rather than as a raw traceback at import time.
+bme280 = None
+ltr559 = None
+pms5003_sensor = None
+
+# Matches the schema used by enviroplus-interface (sensor_data table).
+COLUMNS = (
+    "timestamp, temperature, pressure, humidity, light_lux, light_proximity, "
+    "pm1_0_standard, pm2_5_standard, pm10_standard, pm1_0_env, pm2_5_env, "
+    "pm10_env, oxidising, reducing, nh3"
+)
 
 
 def create_database_table(db_file):
     """
-    Connects to the SQLite database and creates the 'measurements' table
-    if it doesn't already exist.
+    Connects to the SQLite database and creates the 'sensor_data' table
+    if it doesn't already exist. Matches the enviroplus-interface schema.
     """
     conn = sqlite3.connect(db_file)
     c = conn.cursor()
-    c.execute("""CREATE TABLE IF NOT EXISTS measurements (
+    c.execute(f"""CREATE TABLE IF NOT EXISTS sensor_data (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                     timestamp DATETIME,
                     temperature REAL,
                     pressure REAL,
@@ -119,7 +128,7 @@ def log_data_local(data, db_file):
     c = conn.cursor()
     try:
         c.execute(
-            "INSERT INTO measurements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            f"INSERT INTO sensor_data ({COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 data["timestamp"],
                 data["temperature"],
@@ -162,14 +171,14 @@ def log_data_remote(data, url):
         logging.warning("Skipping remote data logging.")
 
 
-if __name__ == "__main__":
+def main():
     # Mapping for log levels
     LOG_LEVELS = {"debug": logging.DEBUG, "info": logging.INFO, "warning": logging.WARNING, "error": logging.ERROR, "critical": logging.CRITICAL}
 
     parser = argparse.ArgumentParser(description="Log environmental data from an Enviro+ HAT to an SQLite database or a remote URL.")
     parser.add_argument("--db-file", type=str, default="enviroplus_data.db", help="Specify the name of the local database file.")
     parser.add_argument("--log-level", type=str, default="info", choices=list(LOG_LEVELS.keys()), help="Set the logging level (debug, info, warning, error, critical).")
-    parser.add_argument("--remote-url", type=str, default=None, help="Specify a remote URL to send the data to via a POST request.")
+    parser.add_argument("--remote-url", type=str, default=None, help="Specify a remote URL to send the data to via a POST request (e.g. http://localhost:5000/data/insert for enviroplus-interface).")
 
     args = parser.parse_args()
 
@@ -177,6 +186,16 @@ if __name__ == "__main__":
     logging.getLogger().setLevel(LOG_LEVELS[args.log_level])
 
     logging.info("Starting Enviro+ data logger.")
+
+    # Initialise sensors here so failures are reported cleanly
+    global bme280, ltr559, pms5003_sensor
+    try:
+        bme280 = BME280()
+        ltr559 = LTR559()
+        pms5003_sensor = PMS5003()
+    except Exception as e:
+        logging.error(f"Failed to initialise sensors: {e}")
+        exit(1)
 
     timestamp = datetime.datetime.now().isoformat()
 
@@ -193,3 +212,7 @@ if __name__ == "__main__":
         log_data_local(sensor_data, args.db_file)
 
     logging.info("Exiting.")
+
+
+if __name__ == "__main__":
+    main()
